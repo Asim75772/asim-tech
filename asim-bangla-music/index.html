@@ -4,42 +4,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#130d20">
+<meta name="theme-color" content="#100b19">
 <title>ASIM BANGLA MUSIC</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100b19;color:#fff;font-family:Arial,sans-serif;padding-bottom:50px}
-header{text-align:center;padding:25px 12px;background:linear-gradient(135deg,#29113c,#100b19)}
-.brand{font-size:13px;letter-spacing:4px;color:#d5a4ff}
+body{
+ margin:0;background:#100b19;color:#fff;
+ font-family:Arial,sans-serif;padding-bottom:30px
+}
+header{
+ text-align:center;padding:25px 12px;
+ background:linear-gradient(135deg,#29113c,#100b19)
+}
+.brand{font-size:12px;letter-spacing:4px;color:#d5a4ff}
 header h1{font-size:27px;color:#e6c18a;margin:10px 0}
 header p{color:#b9a9c5;font-size:13px}
 .container{max-width:650px;margin:auto;padding:14px}
-.hero{text-align:center;padding:25px 15px;border:1px solid #49305b;border-radius:22px;background:linear-gradient(145deg,#30203f,#181020)}
-.disc{width:145px;height:145px;border-radius:50%;margin:5px auto 20px;background:repeating-radial-gradient(circle,#17131e 0 5px,#393044 6px 7px,#17131e 8px 12px);border:5px solid #a87a49;display:grid;place-items:center;box-shadow:0 0 28px #a35cba66}
-.disc span{background:#b78653;color:#1b1021;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.hero{
+ text-align:center;padding:25px 15px;
+ border:1px solid #49305b;border-radius:22px;
+ background:linear-gradient(145deg,#30203f,#181020)
+}
+.disc{
+ width:145px;height:145px;border-radius:50%;
+ margin:5px auto 20px;
+ background:repeating-radial-gradient(circle,#17131e 0 5px,#393044 6px 7px,#17131e 8px 12px);
+ border:5px solid #a87a49;
+ display:grid;place-items:center;
+ box-shadow:0 0 28px #a35cba66
+}
+.disc span{
+ background:#b78653;color:#1b1021;
+ width:48px;height:48px;border-radius:50%;
+ display:grid;place-items:center;font-size:22px
+}
 .playing .disc{animation:spin 7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hero h2{font-size:21px;color:#f0d0a0}
 .sub{color:#b9a9c5;font-size:13px}
 .status{color:#c8a4e8;font-size:12px;margin:12px}
-.controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-button{cursor:pointer;border:0;border-radius:25px;padding:12px 19px;background:#a36ac1;color:white;font-weight:bold;font-size:14px}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button{
+ cursor:pointer;border:0;border-radius:25px;
+ padding:12px 17px;background:#a36ac1;
+ color:white;font-weight:bold;font-size:14px
+}
 button.primary{background:#d0a36b;color:#211426}
 .section-title{color:#e6c18a;margin:25px 4px 12px;font-size:19px}
-.channel{display:flex;align-items:center;gap:13px;padding:15px;margin:10px 0;background:#21172c;border:1px solid #49305b;border-radius:15px}
+.channel{
+ display:flex;align-items:center;gap:13px;
+ padding:15px;margin:10px 0;
+ background:#21172c;border:1px solid #49305b;
+ border-radius:15px
+}
 .channel.active{border-color:#d0a36b;background:#30213b}
-.channel-icon{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#443052;font-size:24px;flex-shrink:0}
+.channel-icon{
+ width:48px;height:48px;border-radius:13px;
+ display:grid;place-items:center;background:#443052;
+ font-size:24px;flex-shrink:0
+}
 .channel-info{flex:1;min-width:0}
 .channel-info strong{font-size:14px}
 .channel-info small{display:block;color:#bbaac5;margin-top:6px}
 .channel button{padding:9px 13px}
-.station{background:#21172c;border:1px solid #49305b;border-radius:15px;padding:15px;margin:12px 0;text-align:center}
-.station iframe{width:100%;height:95px;border:0;border-radius:10px;background:#fff}
-.artists{background:#21172c;border-radius:17px;padding:17px;line-height:2;color:#d9c8e4;text-align:center}
+.bindaz-card{
+ background:linear-gradient(145deg,#30203f,#181020);
+ border:1px solid #a87a49;
+ border-radius:20px;
+ padding:22px 15px;
+ text-align:center;
+ margin-top:15px
+}
+.bindaz-icon{font-size:42px}
+.bindaz-card h3{color:#e6c18a;letter-spacing:1px}
+.bindaz-player{
+ background:#25172f;
+ padding:8px;
+ border-radius:15px;
+ border:1px solid #68477c;
+}
+.bindaz-player iframe{
+ width:100%;height:88px;border:0;border-radius:12px
+}
+.artists{
+ background:#21172c;border-radius:17px;
+ padding:17px;line-height:2;color:#d9c8e4;text-align:center
+}
 footer{text-align:center;color:#9b8ba5;font-size:12px;padding:25px}
 #message{font-size:12px;color:#e7bd83}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -49,34 +105,49 @@ footer{text-align:center;color:#9b8ba5;font-size:12px;padding:25px}
 </header>
 
 <div class="container">
+
 <section class="hero" id="hero">
 <div class="disc"><span>♫</span></div>
 <div class="sub">NOW PLAYING</div>
 <h2 id="currentName">MY 90s BENGALI</h2>
 <p class="sub" id="currentDesc">বাংলা গানের সোনালি সময়</p>
 <div class="status" id="status">Ready to play</div>
+
 <audio id="player" preload="none"></audio>
+
 <div class="controls">
 <button onclick="previous()">⏮ Previous</button>
 <button class="primary" id="playBtn" onclick="togglePlay()">▶ PLAY</button>
 <button onclick="next()">Next ⏭</button>
 </div>
+
 <p><button onclick="toggleFavourite()">♡ Favourite</button></p>
+<div id="message"></div>
 </section>
 
 <h3 class="section-title">📻 RADIO CHANNELS</h3>
 <div id="channels"></div>
 
 <h3 class="section-title">🎙️ BINDAZ FM</h3>
-<div class="station">
-<p>বাংলাদেশের বাংলা Radio</p>
-<iframe src="https://themelo.in/embed/56906"
-allow="autoplay" title="Bindaz FM"></iframe>
+<div class="bindaz-card">
+<div class="bindaz-icon">📻</div>
+<h3>BINDAZ FM LIVE</h3>
+<p class="sub">বাংলাদেশের বাংলা Radio</p>
+<div class="bindaz-player">
+<iframe
+src="https://themelo.in/embed/56906"
+allow="autoplay"
+loading="lazy"
+title="Bindaz FM Live">
+</iframe>
+</div>
 <p class="sub">Player-এর Play বোতামে চাপ দিয়ে শুনুন।</p>
 </div>
 
 <h3 class="section-title">♡ MY FAVOURITES</h3>
-<div id="favourites" class="artists">কোনও Favourite Channel নেই।</div>
+<div id="favourites" class="artists">
+কোনও Favourite Channel নেই।
+</div>
 
 <h3 class="section-title">🎼 GOLDEN ERA ARTISTS</h3>
 <div class="artists">
@@ -90,74 +161,126 @@ allow="autoplay" title="Bindaz FM"></iframe>
 কুমার শানু
 </div>
 
-<footer>ASIM BANGLA MUSIC<br>Powered by ASIM TECH</footer>
+<footer>
+ASIM BANGLA MUSIC<br>
+Powered by ASIM TECH
+</footer>
 </div>
 
 <script>
 const stations=[
-{name:"MY 90s BENGALI",desc:"আশি, নব্বই ও ২০০০ সালের বাংলা গান",url:"https://stream.zeno.fm/2k6xfu1pvs8uv"},
-{name:"MIXIFY BENGALI HITS",desc:"বাংলা Classic ও Modern Hits",url:"https://server.mixify.in/listen/bangla/radio.mp3.m3u"}
+{
+ name:"MY 90s BENGALI",
+ desc:"আশি, নব্বই ও ২০০০ সালের বাংলা গান",
+ url:"https://stream.zeno.fm/2k6xfu1pvs8uv"
+},
+{
+ name:"MIXIFY BENGALI HITS",
+ desc:"বাংলা Classic ও Modern Hits",
+ url:"https://server.mixify.in/listen/bangla/radio.mp3.m3u"
+}
 ];
+
 let current=0;
 let favourites=JSON.parse(localStorage.getItem("asimFav")||"[]");
 const player=document.getElementById("player");
 
 function render(){
-document.getElementById("channels").innerHTML=stations.map((s,i)=>`
-<div class="channel ${i===current?'active':''}">
-<div class="channel-icon">📻</div>
-<div class="channel-info"><strong>${s.name}</strong><small>${s.desc}</small></div>
-<button onclick="selectStation(${i})">▶ Play</button>
-</div>`).join("");
-renderFav();
+ document.getElementById("channels").innerHTML=
+ stations.map((s,i)=>`
+ <div class="channel ${i===current?'active':''}">
+ <div class="channel-icon">📻</div>
+ <div class="channel-info">
+ <strong>${s.name}</strong>
+ <small>${s.desc}</small>
+ </div>
+ <button onclick="selectStation(${i})">▶ Play</button>
+ </div>`).join("");
+ renderFav();
 }
+
 function renderFav(){
-const el=document.getElementById("favourites");
-if(!favourites.length){el.innerHTML="কোনও Favourite Channel নেই।";return;}
-el.innerHTML=favourites.map(i=>`<p>${stations[i].name} <button onclick="selectStation(${i})">▶</button></p>`).join("");
+ const el=document.getElementById("favourites");
+ if(!favourites.length){
+  el.innerHTML="কোনও Favourite Channel নেই.";
+  return;
+ }
+ el.innerHTML=favourites.map(i=>`
+ <p>${stations[i].name}
+ <button onclick="selectStation(${i})">▶</button>
+ </p>`).join("");
 }
+
 function selectStation(i){
-current=i;player.pause();player.src=stations[i].url;player.load();
-document.getElementById("currentName").innerText=stations[i].name;
-document.getElementById("currentDesc").innerText=stations[i].desc;
-document.getElementById("status").innerText="Connecting...";
-document.getElementById("hero").classList.remove("playing");
-document.getElementById("playBtn").innerText="▶ PLAY";
-render();
-player.play().then(()=>{
-document.getElementById("status").innerText="● Playing";
-document.getElementById("playBtn").innerText="Ⅱ PAUSE";
-document.getElementById("hero").classList.add("playing");
-}).catch(()=>{
-document.getElementById("status").innerText="Playback unavailable";
-});
+ current=i;
+ player.pause();
+ player.src=stations[i].url;
+ player.load();
+
+ document.getElementById("currentName").innerText=stations[i].name;
+ document.getElementById("currentDesc").innerText=stations[i].desc;
+ document.getElementById("status").innerText="Connecting...";
+ document.getElementById("hero").classList.remove("playing");
+ document.getElementById("playBtn").innerText="▶ PLAY";
+
+ render();
+
+ player.play().catch(()=>{
+ document.getElementById("status").innerText="Playback unavailable";
+ document.getElementById("message").innerText=
+ "Player চালু করতে Play চাপুন অথবা Stream পরীক্ষা করুন।";
+ });
 }
+
 function togglePlay(){
-if(!player.src){selectStation(current);return;}
-if(player.paused){player.play().catch(()=>{});}
-else{player.pause();}
+ if(!player.src){
+  selectStation(current);
+  return;
+ }
+ if(player.paused){
+  player.play().catch(()=>{});
+ }else{
+  player.pause();
+ }
 }
-function next(){selectStation((current+1)%stations.length);}
-function previous(){selectStation((current-1+stations.length)%stations.length);}
+
+function next(){
+ selectStation((current+1)%stations.length);
+}
+
+function previous(){
+ selectStation((current-1+stations.length)%stations.length);
+}
+
 function toggleFavourite(){
-if(favourites.includes(current)){favourites=favourites.filter(i=>i!==current);}
-else{favourites.push(current);}
-localStorage.setItem("asimFav",JSON.stringify(favourites));
-renderFav();
+ if(favourites.includes(current)){
+  favourites=favourites.filter(i=>i!==current);
+  document.getElementById("message").innerText="Favourite থেকে সরানো হয়েছে।";
+ }else{
+  favourites.push(current);
+  document.getElementById("message").innerText="Favourite-এ যোগ হয়েছে।";
+ }
+ localStorage.setItem("asimFav",JSON.stringify(favourites));
+ renderFav();
 }
+
 player.addEventListener("playing",()=>{
-document.getElementById("status").innerText="● Playing";
-document.getElementById("playBtn").innerText="Ⅱ PAUSE";
-document.getElementById("hero").classList.add("playing");
+ document.getElementById("status").innerText="● Playing";
+ document.getElementById("playBtn").innerText="Ⅱ PAUSE";
+ document.getElementById("hero").classList.add("playing");
 });
+
 player.addEventListener("pause",()=>{
-document.getElementById("playBtn").innerText="▶ PLAY";
-document.getElementById("hero").classList.remove("playing");
+ document.getElementById("playBtn").innerText="▶ PLAY";
+ document.getElementById("hero").classList.remove("playing");
 });
+
 player.addEventListener("error",()=>{
-document.getElementById("status").innerText="Stream unavailable";
+ document.getElementById("status").innerText="Stream unavailable";
 });
+
 render();
 </script>
+
 </body>
 </html>
