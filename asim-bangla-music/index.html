@@ -3,26 +3,69 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASIM BANGLA MUSIC</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:18px;background:#101016;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:20px}
+body{
+ margin:0;
+ padding:15px;
+ background:#101016;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ text-align:center;
+ padding:25px 10px;
+}
+.logo{font-size:65px;color:#d99aff}
 header h1{color:#df9cff;font-size:28px}
-header p{color:#bbb}
-.main{max-width:650px;margin:18px auto;background:linear-gradient(145deg,#382044,#171321);border:1px solid #a34de0;border-radius:22px;padding:24px 17px;text-align:center}
-.logo{font-size:55px}
+header p{color:#bbb;font-size:17px}
+.main{
+ max-width:650px;
+ margin:18px auto;
+ padding:23px 17px;
+ text-align:center;
+ background:linear-gradient(145deg,#382044,#171321);
+ border:1px solid #a34de0;
+ border-radius:22px;
+}
 h2{color:#edc5ff}
-.station{background:#292033;border:1px solid #75409a;border-radius:16px;padding:18px;margin:20px 0}
-.station h3{color:#e2b5ff;font-size:21px}
+.station{
+ background:#292033;
+ border:1px solid #75409a;
+ border-radius:16px;
+ padding:20px 14px;
+ margin:20px 0;
+}
+.station h3{
+ color:#e2b5ff;
+ font-size:21px;
+}
 .station p{line-height:1.6}
-iframe{width:100%;height:150px;border:0;border-radius:12px;background:white}
+audio{
+ width:100%;
+ margin:15px 0;
+}
+button{
+ background:#a52be8;
+ color:white;
+ border:0;
+ border-radius:25px;
+ padding:12px 22px;
+ font-size:15px;
+ font-weight:bold;
+ margin:8px;
+}
 .note{font-size:13px;color:#bbb;line-height:1.7}
+.artists p{font-size:18px}
 footer{text-align:center;color:#aaa;padding:25px}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">♫</div>
 <h1>ASIM BANGLA MUSIC</h1>
@@ -32,28 +75,40 @@ footer{text-align:center;color:#aaa;padding:25px}
 <div class="main">
 <div class="logo">📻</div>
 <h2>বাংলা গানের আসর</h2>
-<p>১৯৫০–১৯৯০ সালের বাংলা গানের আবহে ফিরে চলুন।</p>
+<p>১৯৫০–২০০০ সালের বাংলা গানের আবহে ফিরে চলুন।</p>
 
 <div class="station">
 <h3>🎙️ MY 90s BENGALI</h3>
 <p>আশি ও নব্বই দশকের বাংলা গান</p>
-<iframe src="https://themelo.in/embed/6457"
-allow="autoplay" title="My 90s Bengali"></iframe>
+
+<iframe
+src="https://themelo.in/embed/6457"
+width="100%"
+height="150"
+style="border:0;border-radius:12px;background:white"
+allow="autoplay"
+title="My 90s Bengali Radio">
+</iframe>
+
 <p class="note">Player-এর Play বোতামে চাপ দিয়ে শুনুন।</p>
 </div>
 
 <div class="station">
-<h3>📻 GO YESTERYEARS</h3>
-<p>চল্লিশ থেকে আশির দশকের সোনালি বাংলা গান</p>
-<iframe src="https://radio-bd.com/go-yesteryears/"
-allow="autoplay" title="Go Yesteryears"></iframe>
-<p class="note">এই স্টেশনের Player লোড হলে Play চাপুন।</p>
-<a href="https://www.jawaradio.com/radio/bongonet/go-yesteryears"
-target="_blank" style="color:#e2b5ff">স্টেশন খুলুন ↗</a>
+<h3>🎙️ DIPAK BENGALI RADIO</h3>
+<p>পুরনো বাংলা গান • নব্বইয়ের দশক</p>
+
+<audio controls preload="none">
+<source
+src="https://stream.zeno.fm/2k6xfu1pvs8uv"
+type="audio/mpeg">
+আপনার ব্রাউজার Audio Player সমর্থন করে না।
+</audio>
+
+<p class="note">Play চাপ দিয়ে Dipak Radio শুনুন।</p>
 </div>
 </div>
 
-<div class="main">
+<div class="main artists">
 <h2>🎼 সোনালি দিনের শিল্পীরা</h2>
 <p>হেমন্ত মুখোপাধ্যায়</p>
 <p>মান্না দে</p>
@@ -63,6 +118,10 @@ target="_blank" style="color:#e2b5ff">স্টেশন খুলুন ↗</a>
 <p>কিশোর কুমার</p>
 </div>
 
-<footer>ASIM BANGLA MUSIC<br>Powered by ASIM TECH</footer>
+<footer>
+ASIM BANGLA MUSIC<br>
+Powered by ASIM TECH
+</footer>
+
 </body>
 </html>
