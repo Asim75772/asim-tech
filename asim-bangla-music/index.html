@@ -2,76 +2,108 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ASIM BANGLA MUSIC</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      font-family: Arial, sans-serif;
-      background: linear-gradient(145deg, #101827, #172d42);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-    }
-    .card {
-      width: 100%;
-      max-width: 440px;
-      padding: 35px 22px;
-      border-radius: 22px;
-      background: #202f42;
-      box-shadow: 0 12px 35px #0006;
-    }
-    .music {
-      font-size: 65px;
-      margin-bottom: 12px;
-    }
-    h1 {
-      color: #35d6a0;
-      font-size: 28px;
-      margin: 10px 0;
-    }
-    p {
-      color: #d5deea;
-      line-height: 1.7;
-    }
-    a {
-      display: block;
-      margin-top: 25px;
-      padding: 15px;
-      border-radius: 12px;
-      background: #16b981;
-      color: white;
-      text-decoration: none;
-      font-weight: bold;
-    }
-    .note {
-      font-size: 13px;
-      color: #aebdce;
-      margin-top: 22px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASIM BANGLA MUSIC</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#101016;color:#fff;
+ font-family:Arial,sans-serif;padding:20px;
+}
+header{text-align:center;padding:22px 5px}
+header h1{color:#d99aff;font-size:27px}
+header p{color:#bbb}
+.main{
+ max-width:600px;margin:20px auto;
+ background:linear-gradient(145deg,#382044,#171321);
+ border:1px solid #a34de0;border-radius:24px;
+ padding:28px 20px;text-align:center;
+}
+.logo{font-size:65px;color:#d99aff}
+h2{color:#f0c8ff}
+.station{
+ background:#292033;border:1px solid #75409a;
+ border-radius:16px;padding:20px;margin:18px 0;
+}
+.station h3{color:#e2b5ff}
+button{
+ border:0;border-radius:30px;padding:14px 24px;
+ background:#a52be8;color:white;font-size:16px;
+ font-weight:bold;margin:8px;cursor:pointer;
+}
+button:active{opacity:.7}
+iframe{
+ width:100%;height:110px;border:0;
+ border-radius:12px;background:#fff;
+}
+.note{font-size:13px;color:#aaa;line-height:1.7}
+footer{text-align:center;color:#999;padding:25px}
+</style>
 </head>
 <body>
-  <div class="card">
-    <div class="music">🎵</div>
-    <h1>ASIM BANGLA MUSIC</h1>
-    <p>বাংলা গানের জগতে আপনাকে স্বাগতম।</p>
-    <p>এক জায়গায় শুনুন আপনার পছন্দের বাংলা গান ও রেডিও।</p>
 
-    <a href="https://asim-bangla-music.vercel.app/">
-      ▶ OPEN BANGLA MUSIC
-    </a>
+<header>
+ <div class="logo">♫</div>
+ <h1>ASIM BANGLA MUSIC</h1>
+ <p>বাংলা গানের সোনালি দিনের স্মৃতি</p>
+</header>
 
-    <p class="note">
-      Android APK শীঘ্রই এখানে যুক্ত করা হবে।
-    </p>
-    <p class="note">Powered by ASIM TECH</p>
-  </div>
+<div class="main">
+ <div class="logo">📻</div>
+ <h2>বাংলা গানের আসর</h2>
+ <p>১৯৫০–১৯৯০ সালের বাংলা গানের আবহে ফিরে চলুন।</p>
+
+ <div class="station">
+  <h3>🎙️ MY 90s BENGALI</h3>
+  <p>নব্বইয়ের দশকের বাংলা গান</p>
+  <iframe
+   src="https://themelo.in/embed/6457"
+   allow="autoplay"
+   title="My 90s Bengali Radio">
+  </iframe>
+  <p class="note">লাইভ রেডিও চালাতে উপরের Player-এর Play চাপুন।</p>
+ </div>
+
+ <button onclick="saveFavourite()">♡ Favourite</button>
+ <button onclick="shareApp()">↗ Share</button>
+
+ <p id="message" class="note"></p>
+</div>
+
+<div class="main">
+ <h2>🎼 আমাদের সোনালি শিল্পীরা</h2>
+ <p>হেমন্ত মুখোপাধ্যায়</p>
+ <p>মান্না দে</p>
+ <p>শচীন দেব বর্মন</p>
+ <p>সন্ধ্যা মুখোপাধ্যায়</p>
+ <p>আরতি মুখোপাধ্যায়</p>
+ <p>কিশোর কুমার</p>
+</div>
+
+<footer>
+ ASIM BANGLA MUSIC<br>
+ Powered by ASIM TECH
+</footer>
+
+<script>
+function saveFavourite(){
+ localStorage.setItem("asimBanglaFavourite","My 90s Bengali");
+ document.getElementById("message").innerText=
+ "আপনার Favourite Station সংরক্ষিত হয়েছে।";
+}
+function shareApp(){
+ if(navigator.share){
+  navigator.share({
+   title:"ASIM BANGLA MUSIC",
+   url:location.href
+  });
+ }else{
+  document.getElementById("message").innerText=
+  "এই পেজের লিঙ্কটি কপি করে Share করুন।";
+ }
+}
+</script>
+
 </body>
 </html>
