@@ -3,107 +3,66 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASIM BANGLA MUSIC</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#101016;color:#fff;
- font-family:Arial,sans-serif;padding:20px;
-}
-header{text-align:center;padding:22px 5px}
-header h1{color:#d99aff;font-size:27px}
+body{margin:0;padding:18px;background:#101016;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:20px}
+header h1{color:#df9cff;font-size:28px}
 header p{color:#bbb}
-.main{
- max-width:600px;margin:20px auto;
- background:linear-gradient(145deg,#382044,#171321);
- border:1px solid #a34de0;border-radius:24px;
- padding:28px 20px;text-align:center;
-}
-.logo{font-size:65px;color:#d99aff}
-h2{color:#f0c8ff}
-.station{
- background:#292033;border:1px solid #75409a;
- border-radius:16px;padding:20px;margin:18px 0;
-}
-.station h3{color:#e2b5ff}
-button{
- border:0;border-radius:30px;padding:14px 24px;
- background:#a52be8;color:white;font-size:16px;
- font-weight:bold;margin:8px;cursor:pointer;
-}
-button:active{opacity:.7}
-iframe{
- width:100%;height:110px;border:0;
- border-radius:12px;background:#fff;
-}
-.note{font-size:13px;color:#aaa;line-height:1.7}
-footer{text-align:center;color:#999;padding:25px}
+.main{max-width:650px;margin:18px auto;background:linear-gradient(145deg,#382044,#171321);border:1px solid #a34de0;border-radius:22px;padding:24px 17px;text-align:center}
+.logo{font-size:55px}
+h2{color:#edc5ff}
+.station{background:#292033;border:1px solid #75409a;border-radius:16px;padding:18px;margin:20px 0}
+.station h3{color:#e2b5ff;font-size:21px}
+.station p{line-height:1.6}
+iframe{width:100%;height:150px;border:0;border-radius:12px;background:white}
+.note{font-size:13px;color:#bbb;line-height:1.7}
+footer{text-align:center;color:#aaa;padding:25px}
 </style>
 </head>
 <body>
-
 <header>
- <div class="logo">♫</div>
- <h1>ASIM BANGLA MUSIC</h1>
- <p>বাংলা গানের সোনালি দিনের স্মৃতি</p>
+<div class="logo">♫</div>
+<h1>ASIM BANGLA MUSIC</h1>
+<p>বাংলা গানের সোনালি দিনের স্মৃতি</p>
 </header>
 
 <div class="main">
- <div class="logo">📻</div>
- <h2>বাংলা গানের আসর</h2>
- <p>১৯৫০–১৯৯০ সালের বাংলা গানের আবহে ফিরে চলুন।</p>
+<div class="logo">📻</div>
+<h2>বাংলা গানের আসর</h2>
+<p>১৯৫০–১৯৯০ সালের বাংলা গানের আবহে ফিরে চলুন।</p>
 
- <div class="station">
-  <h3>🎙️ MY 90s BENGALI</h3>
-  <p>নব্বইয়ের দশকের বাংলা গান</p>
-  <iframe
-   src="https://themelo.in/embed/6457"
-   allow="autoplay"
-   title="My 90s Bengali Radio">
-  </iframe>
-  <p class="note">লাইভ রেডিও চালাতে উপরের Player-এর Play চাপুন।</p>
- </div>
+<div class="station">
+<h3>🎙️ MY 90s BENGALI</h3>
+<p>আশি ও নব্বই দশকের বাংলা গান</p>
+<iframe src="https://themelo.in/embed/6457"
+allow="autoplay" title="My 90s Bengali"></iframe>
+<p class="note">Player-এর Play বোতামে চাপ দিয়ে শুনুন।</p>
+</div>
 
- <button onclick="saveFavourite()">♡ Favourite</button>
- <button onclick="shareApp()">↗ Share</button>
-
- <p id="message" class="note"></p>
+<div class="station">
+<h3>📻 GO YESTERYEARS</h3>
+<p>চল্লিশ থেকে আশির দশকের সোনালি বাংলা গান</p>
+<iframe src="https://radio-bd.com/go-yesteryears/"
+allow="autoplay" title="Go Yesteryears"></iframe>
+<p class="note">এই স্টেশনের Player লোড হলে Play চাপুন।</p>
+<a href="https://www.jawaradio.com/radio/bongonet/go-yesteryears"
+target="_blank" style="color:#e2b5ff">স্টেশন খুলুন ↗</a>
+</div>
 </div>
 
 <div class="main">
- <h2>🎼 আমাদের সোনালি শিল্পীরা</h2>
- <p>হেমন্ত মুখোপাধ্যায়</p>
- <p>মান্না দে</p>
- <p>শচীন দেব বর্মন</p>
- <p>সন্ধ্যা মুখোপাধ্যায়</p>
- <p>আরতি মুখোপাধ্যায়</p>
- <p>কিশোর কুমার</p>
+<h2>🎼 সোনালি দিনের শিল্পীরা</h2>
+<p>হেমন্ত মুখোপাধ্যায়</p>
+<p>মান্না দে</p>
+<p>শচীন দেব বর্মন</p>
+<p>সন্ধ্যা মুখোপাধ্যায়</p>
+<p>আরতি মুখোপাধ্যায়</p>
+<p>কিশোর কুমার</p>
 </div>
 
-<footer>
- ASIM BANGLA MUSIC<br>
- Powered by ASIM TECH
-</footer>
-
-<script>
-function saveFavourite(){
- localStorage.setItem("asimBanglaFavourite","My 90s Bengali");
- document.getElementById("message").innerText=
- "আপনার Favourite Station সংরক্ষিত হয়েছে।";
-}
-function shareApp(){
- if(navigator.share){
-  navigator.share({
-   title:"ASIM BANGLA MUSIC",
-   url:location.href
-  });
- }else{
-  document.getElementById("message").innerText=
-  "এই পেজের লিঙ্কটি কপি করে Share করুন।";
- }
-}
-</script>
-
+<footer>ASIM BANGLA MUSIC<br>Powered by ASIM TECH</footer>
 </body>
 </html>
