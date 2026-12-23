@@ -9,9 +9,11 @@
 
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
  margin:0;background:#100b19;color:#fff;
- font-family:Arial,sans-serif;padding-bottom:30px
+ font-family:Arial,sans-serif;
+ padding-bottom:150px
 }
 header{
  text-align:center;padding:25px 12px;
@@ -51,6 +53,7 @@ button{
  color:white;font-weight:bold;font-size:14px
 }
 button.primary{background:#d0a36b;color:#211426}
+button:active{opacity:.75}
 .section-title{color:#e6c18a;margin:25px 4px 12px;font-size:19px}
 .channel{
  display:flex;align-items:center;gap:13px;
@@ -70,19 +73,14 @@ button.primary{background:#d0a36b;color:#211426}
 .channel button{padding:9px 13px}
 .bindaz-card{
  background:linear-gradient(145deg,#30203f,#181020);
- border:1px solid #a87a49;
- border-radius:20px;
- padding:22px 15px;
- text-align:center;
- margin-top:15px
+ border:1px solid #a87a49;border-radius:20px;
+ padding:22px 15px;text-align:center;margin-top:15px
 }
 .bindaz-icon{font-size:42px}
 .bindaz-card h3{color:#e6c18a;letter-spacing:1px}
 .bindaz-player{
- background:#25172f;
- padding:8px;
- border-radius:15px;
- border:1px solid #68477c;
+ background:#25172f;padding:8px;border-radius:15px;
+ border:1px solid #68477c
 }
 .bindaz-player iframe{
  width:100%;height:88px;border:0;border-radius:12px
@@ -92,13 +90,45 @@ button.primary{background:#d0a36b;color:#211426}
  padding:17px;line-height:2;color:#d9c8e4;text-align:center
 }
 footer{text-align:center;color:#9b8ba5;font-size:12px;padding:25px}
+
+/* Floating mini player */
+.mini-player{
+ position:fixed;bottom:65px;left:10px;right:10px;
+ z-index:20;max-width:630px;margin:auto;
+ display:flex;align-items:center;gap:8px;
+ padding:10px;
+ background:linear-gradient(135deg,#392449,#1c1327);
+ border:1px solid #b58a58;border-radius:17px;
+ box-shadow:0 5px 25px #0009
+}
+.mini-icon{font-size:23px}
+.mini-info{flex:1;min-width:0}
+.mini-info strong{
+ display:block;color:#e6c18a;font-size:11px;
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis
+}
+.mini-info small{display:block;color:#c8b8d2;font-size:10px;margin-top:4px}
+.mini-player button{padding:9px 10px;font-size:12px}
+
+/* Bottom Navigation */
+.bottom-nav{
+ position:fixed;bottom:0;left:0;right:0;
+ z-index:21;display:flex;justify-content:space-around;
+ background:#1b1225;border-top:1px solid #49305b;
+ padding:10px 4px
+}
+.bottom-nav a{
+ color:#d5b9e8;text-decoration:none;
+ text-align:center;font-size:11px;min-width:55px
+}
+.bottom-nav a:active{color:#e6c18a}
 #message{font-size:12px;color:#e7bd83}
 </style>
 </head>
 
 <body>
 
-<header>
+<header id="home">
 <div class="brand">ASIM TECH PRESENTS</div>
 <h1>♫ ASIM BANGLA MUSIC</h1>
 <p>বাংলা গানের সোনালি দিনের স্মৃতি</p>
@@ -125,10 +155,10 @@ footer{text-align:center;color:#9b8ba5;font-size:12px;padding:25px}
 <div id="message"></div>
 </section>
 
-<h3 class="section-title">📻 RADIO CHANNELS</h3>
+<h3 class="section-title" id="channelsSection">📻 RADIO CHANNELS</h3>
 <div id="channels"></div>
 
-<h3 class="section-title">🎙️ BINDAZ FM</h3>
+<h3 class="section-title" id="bindaz">🎙️ BINDAZ FM</h3>
 <div class="bindaz-card">
 <div class="bindaz-icon">📻</div>
 <h3>BINDAZ FM LIVE</h3>
@@ -144,7 +174,7 @@ title="Bindaz FM Live">
 <p class="sub">Player-এর Play বোতামে চাপ দিয়ে শুনুন।</p>
 </div>
 
-<h3 class="section-title">♡ MY FAVOURITES</h3>
+<h3 class="section-title" id="favouritesSection">♡ MY FAVOURITES</h3>
 <div id="favourites" class="artists">
 কোনও Favourite Channel নেই।
 </div>
@@ -166,6 +196,26 @@ ASIM BANGLA MUSIC<br>
 Powered by ASIM TECH
 </footer>
 </div>
+
+<!-- Floating mini player -->
+<div class="mini-player">
+<div class="mini-icon">📻</div>
+<div class="mini-info">
+<strong id="miniName">MY 90s BENGALI</strong>
+<small id="miniStatus">ASIM BANGLA MUSIC</small>
+</div>
+<button onclick="previous()">⏮</button>
+<button class="primary" id="miniPlay" onclick="togglePlay()">▶</button>
+<button onclick="next()">⏭</button>
+</div>
+
+<!-- Bottom Navigation -->
+<nav class="bottom-nav">
+<a href="#home">🏠<br>Home</a>
+<a href="#channelsSection">📻<br>Radio</a>
+<a href="#favouritesSection">♡<br>Favourite</a>
+<a href="#bindaz">🎙️<br>Bindaz</a>
+</nav>
 
 <script>
 const stations=[
@@ -202,7 +252,7 @@ function render(){
 function renderFav(){
  const el=document.getElementById("favourites");
  if(!favourites.length){
-  el.innerHTML="কোনও Favourite Channel নেই.";
+  el.innerHTML="কোনও Favourite Channel নেই।";
   return;
  }
  el.innerHTML=favourites.map(i=>`
@@ -219,14 +269,18 @@ function selectStation(i){
 
  document.getElementById("currentName").innerText=stations[i].name;
  document.getElementById("currentDesc").innerText=stations[i].desc;
+ document.getElementById("miniName").innerText=stations[i].name;
  document.getElementById("status").innerText="Connecting...";
+ document.getElementById("miniStatus").innerText="Connecting...";
  document.getElementById("hero").classList.remove("playing");
  document.getElementById("playBtn").innerText="▶ PLAY";
+ document.getElementById("miniPlay").innerText="▶";
 
  render();
 
  player.play().catch(()=>{
  document.getElementById("status").innerText="Playback unavailable";
+ document.getElementById("miniStatus").innerText="Stream unavailable";
  document.getElementById("message").innerText=
  "Player চালু করতে Play চাপুন অথবা Stream পরীক্ষা করুন।";
  });
@@ -238,7 +292,9 @@ function togglePlay(){
   return;
  }
  if(player.paused){
-  player.play().catch(()=>{});
+  player.play().catch(()=>{
+   document.getElementById("status").innerText="Playback unavailable";
+  });
  }else{
   player.pause();
  }
@@ -266,17 +322,23 @@ function toggleFavourite(){
 
 player.addEventListener("playing",()=>{
  document.getElementById("status").innerText="● Playing";
+ document.getElementById("miniStatus").innerText="● Playing";
  document.getElementById("playBtn").innerText="Ⅱ PAUSE";
+ document.getElementById("miniPlay").innerText="Ⅱ";
  document.getElementById("hero").classList.add("playing");
 });
 
 player.addEventListener("pause",()=>{
+ document.getElementById("status").innerText="Paused";
+ document.getElementById("miniStatus").innerText="Paused";
  document.getElementById("playBtn").innerText="▶ PLAY";
+ document.getElementById("miniPlay").innerText="▶";
  document.getElementById("hero").classList.remove("playing");
 });
 
 player.addEventListener("error",()=>{
  document.getElementById("status").innerText="Stream unavailable";
+ document.getElementById("miniStatus").innerText="Stream unavailable";
 });
 
 render();
